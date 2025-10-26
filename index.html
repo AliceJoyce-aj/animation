@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Moving Rain Clouds</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #87CEEB; /* Sky blue */
+    }
+
+    header {
+      position: relative;
+      height: 350px;
+    }
+
+    /* Cloud base style */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: cloudMove 10s;
+    }
+
+    /* Individual clouds with size & shadow */
+    .cloud1 {
+      width: 100px;
+      height: 60px;
+      top: 40px;
+      box-shadow: 30px 0 white, 60px 0 white, 30px -20px white;
+      animation-delay: 0s;
+    }
+
+    .cloud2 {
+      width: 120px;
+      height: 70px;
+      top: 80px;
+      box-shadow: 40px 0 white, 80px 0 white, 40px -20px white;
+      animation-delay: 2s;
+    }
+
+    .cloud3 {
+      width: 90px;
+      height: 55px;
+      top: 30px;
+      box-shadow: 25px 0 white, 50px 0 white, 25px -15px white;
+      animation-delay: 4s;
+    }
+
+    /* Ground */
+    .ground {
+      margin-top: 200px;
+      height: 400px;
+      background-color: #2e8b57; /* Green */
+    }
+
+    /* Raindrops */
+    .raindrop {
+      position: absolute;
+      width: 3px;
+      height: 15px;
+      background: #1E90FF;
+      border-radius: 2px;
+      top: 100px;
+      animation: rainFall 1.5s infinite;
+    }
+
+    /* Raindrop positions and horizontal drift */
+    .drop1 { left: 50px; animation-delay: 0s;  }
+    .drop2 { left: 70px; animation-delay: 0.3s; }
+    .drop3 { left: 90px; animation-delay: 0.6s; }
+
+    .drop4 { left: 550px; animation-delay: 0.1s; }
+    .drop5 { left: 570px; animation-delay: 0.4s; }
+    .drop6 { left: 590px; animation-delay: 0.7s; }
+
+    .drop7 { left: 1050px; animation-delay: 0.2s; }
+    .drop8 { left: 1070px; animation-delay: 0.5s; }
+    .drop9 { left: 1090px; animation-delay: 0.8s; }
+
+
+    /* Clouds float left to right */
+    @keyframes cloudMove {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(1700px); }
+    }
+
+    /* Raindrops fall and slightly drift */
+    @keyframes rainFall {
+      0% {
+        transform: translateY(0) translateX(0);
+      }
+      100% {
+        transform: translateY(500px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <!-- Raindrops -->
+    <div class="raindrop drop1"></div>
+    <div class="raindrop drop2"></div>
+    <div class="raindrop drop3"></div>
+    <div class="raindrop drop4"></div>
+    <div class="raindrop drop5"></div>
+    <div class="raindrop drop6"></div>
+    <div class="raindrop drop7"></div>
+    <div class="raindrop drop8"></div>
+    <div class="raindrop drop9"></div>
+    
+  </header>
+
+  <div class="ground"></div>
+
+</body>
+</html>
